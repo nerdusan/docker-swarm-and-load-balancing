@@ -2,22 +2,22 @@ version: '3.8'
 
 services:
   web:
-    image: nerdusan/swarm-app:latest 
+    image: sat-swarm:latest
     deploy:
       replicas: 3
-      update_config:
-        parallelism: 2
-        delay: 10s
       restart_policy:
         condition: any
-    ports:
-      - "5000:5000"
+    networks:
+      - webnet
 
   nginx:
-    image: nginx:latest
+    image: nginx
     ports:
       - "80:80"
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf
-    depends_on:
-      - web
+    networks:
+      - webnet
+
+networks:
+  webnet:
